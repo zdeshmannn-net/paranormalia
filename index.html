@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ПАРАНОРМАЛИЯ — Энциклопедия Монстров</title>
+<meta name="description" content="ПАРАНОРМАЛИЯ — атмосферная энциклопедия существ и монстров из крипипаст, SCP, Зоны и городских легенд. Скромник, Кровосос, Рейк, Слендермен и другие твари заброшек и лесов.">
+<meta name="keywords" content="крипипаста, паранормалия, монстры, Скромник, SCP-096, Кровосос, Рейк, Слендермен, заброшки, страшилки">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="ПАРАНОРМАЛИЯ — Энциклопедия Монстров">
+<meta property="og:description" content="Атмосферная энциклопедия существ из тьмы. Не для слабонервных.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --black: #080808;
+    --dark-gray: #141414;
+    --mid-gray: #1e1e1e;
+    --blood-red: #6b0f0f;
+    --blood-red-bright: #9e1a1a;
+    --dark-green: #0f1a0f;
+    --text: #b0b0b0;
+    --text-dim: #6a6a6a;
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, var(--dark-green) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, #1a0505 0%, transparent 50%);
+    background-attachment: fixed;
+    line-height: 1.6;
+  }
+
+  header {
+    text-align: center;
+    padding: 35px 16px 20px;
+    border-bottom: 1px solid var(--mid-gray);
+    position: relative;
+    background: linear-gradient(180deg, var(--dark-gray) 0%, transparent 100%);
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 10%;
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blood-red), transparent);
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.8rem);
+    color: #c8c8c8;
+    text-shadow: 0 0 12px var(--blood-red), 0 0 40px rgba(107,15,15,0.4);
+    letter-spacing: clamp(2px, 1vw, 6px);
+    text-transform: uppercase;
+    font-weight: normal;
+    animation: flicker 5s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; text-shadow: 0 0 12px var(--blood-red), 0 0 40px rgba(107,15,15,0.4); }
+    48% { opacity: 1; }
+    50% { opacity: 0.85; text-shadow: 0 0 6px var(--blood-red); }
+    52% { opacity: 1; }
+    80% { opacity: 0.95; }
+  }
+
+  .subtitle {
+    margin-top: 8px;
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: clamp(0.75rem, 2vw, 0.95rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .tabs-wrap {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,8,8,0.95);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--mid-gray);
+  }
+
+  .tabs {
+    display: flex; justify-content: center; flex-wrap: nowrap; gap: 0;
+    padding: 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; max-width: 1000px; margin: 0 auto;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 1 0 auto; background: transparent; color: var(--text-dim);
+    border: none; border-bottom: 2px solid transparent;
+    padding: 14px 12px; cursor: pointer; font-family: inherit;
+    font-size: clamp(0.68rem, 2.3vw, 0.88rem); letter-spacing: 1px;
+    text-transform: uppercase; transition: all 0.3s ease;
+    white-space: nowrap; min-width: 72px; touch-action: manipulation;
+  }
+
+  .tab-btn:hover { color: #aaa; background: rgba(107,15,15,0.1); }
+  .tab-btn:active { background: rgba(107,15,15,0.2); }
+
+  .tab-btn.active {
+    color: #d0d0d0; border-bottom-color: var(--blood-red-bright);
+    background: rgba(107,15,15,0.12);
+    text-shadow: 0 0 10px rgba(158,26,26,0.5);
+  }
+
+  .content-area {
+    max-width: 1000px; margin: 0 auto;
+    padding: clamp(16px, 4vw, 40px) clamp(12px, 3vw, 24px);
+    min-height: 60vh;
+  }
+
+  .tab-content { display: none; animation: fadeIn 0.5s ease; }
+  .tab-content.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .entity-card {
+    display: flex; gap: clamp(16px, 3vw, 28px);
+    margin-bottom: clamp(24px, 4vw, 40px);
+    background: linear-gradient(145deg, var(--dark-gray) 0%, var(--black) 100%);
+    border: 1px solid var(--mid-gray);
+    border-left: 3px solid var(--blood-red);
+    padding: clamp(16px, 3vw, 24px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .entity-card:hover {
+    border-left-color: var(--blood-red-bright);
+    box-shadow: 0 4px 24px rgba(107,15,15,0.25);
+  }
+
+  .entity-image {
+    flex-shrink: 0;
+    width: clamp(120px, 22vw, 220px);
+    height: clamp(120px, 22vw, 220px);
+    overflow: hidden; position: relative;
+    border: 1px solid #2a2a2a; background: var(--dark-green);
+    filter: grayscale(50%) contrast(1.15) brightness(0.85);
+    transition: filter 0.5s ease;
+  }
+
+  .entity-card:hover .entity-image {
+    filter: grayscale(20%) contrast(1.2) brightness(0.95);
+  }
+
+  .entity-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform 0.6s ease;
+  }
+
+  .entity-card:hover .entity-image img { transform: scale(1.06); }
+
+  .entity-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 55%, rgba(15,26,15,0.5), rgba(107,15,15,0.25));
+    pointer-events: none;
+  }
+
+  .entity-info { flex: 1; min-width: 0; }
+
+  .entity-info h2 {
+    color: #c4a8a8; margin-bottom: 10px;
+    font-size: clamp(1.1rem, 3vw, 1.45rem);
+    letter-spacing: 0.5px; border-bottom: 1px solid var(--mid-gray);
+    padding-bottom: 8px; font-weight: normal;
+  }
+
+  .entity-info h2::before {
+    content: '◆ '; color: var(--blood-red-bright); font-size: 0.7em;
+  }
+
+  .entity-info p {
+    color: var(--text-dim);
+    font-size: clamp(0.85rem, 2.2vw, 0.95rem);
+    margin-bottom: 10px; line-height: 1.7;
+  }
+
+  .danger-level {
+    display: inline-block; margin-top: 6px; padding: 4px 12px;
+    font-size: clamp(0.65rem, 1.8vw, 0.78rem);
+    letter-spacing: 2px; text-transform: uppercase;
+    border: 1px solid var(--blood-red); color: #b84444;
+    background: rgba(107,15,15,0.12);
+  }
+
+  .danger-level.high {
+    border-color: #8b1a1a; color: #cc3333;
+    background: rgba(139,26,26,0.15);
+  }
+
+  .danger-level.critical {
+    border-color: var(--blood-red-bright); color: #e03030;
+    background: rgba(158,26,26,0.2);
+    box-shadow: 0 0 12px rgba(158,26,26,0.15);
+  }
+
+  footer {
+    text-align: center; padding: 28px 16px; color: #3a3a3a;
+    font-size: clamp(0.7rem, 1.8vw, 0.82rem);
+    border-top: 1px solid var(--mid-gray); margin-top: 30px;
+    letter-spacing: 0.5px; line-height: 1.8;
+  }
+
+  footer span { color: var(--blood-red); }
+
+  @media (max-width: 640px) {
+    .entity-card { flex-direction: column; gap: 14px; }
+    .entity-image { width: 100%; height: 180px; max-height: 40vw; }
+    .tab-btn { padding: 12px 7px; font-size: 0.64rem; min-width: 64px; }
+    header { padding: 25px 12px 16px; }
+  }
+
+  @media (max-width: 360px) {
+    .tab-btn { font-size: 0.56rem; padding: 10px 5px; min-width: 56px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  button:focus-visible { outline: 2px solid var(--blood-red-bright); outline-offset: 2px; }
+
+  .entity-image img {
+    background: linear-gradient(110deg, #1a1a1a 8%, #222 18%, #1a1a1a 33%);
+    background-size: 200% 100%; animation: shimmer 1.8s linear infinite;
+  }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+  .entity-image img[src] { animation: none; background: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ПАРАНОРМАЛИЯ</h1>
+  <div class="subtitle">Энциклопедия существ из тьмы</div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="scp" role="tab" aria-selected="true">SCP</button>
+    <button class="tab-btn" data-tab="zone" role="tab" aria-selected="false">Зона</button>
+    <button class="tab-btn" data-tab="cryptid" role="tab" aria-selected="false">Криптиды</button>
+    <button class="tab-btn" data-tab="legend" role="tab" aria-selected="false">Легенды</button>
+    <button class="tab-btn" data-tab="urban" role="tab" aria-selected="false">Городские</button>
+  </div>
+</div>
+
+<div class="content-area">
+
+  <!-- SCP -->
+  <div class="tab-content active" id="scp" role="tabpanel">
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&h=500&fit=crop&q=80" alt="Тёмный коридор, атмосфера SCP" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Скромник (SCP-096)</h2>
+        <p>Гуманоидное существо ростом около 2,38 метра с бледной, лишённой пигмента кожи. Руки непропорционально длинные — до 1,5 метра каждая. Челюсть открывается в четыре раза шире человеческой. Обычно абсолютно спокоен и апатичен.</p>
+        <p>Но если кто-либо увидит его лицо — напрямую, на фото или видео — Скромник впадает в неконтролируемую ярость. Он закрывает лицо руками, кричит и плачет, а затем бежит к увидевшему с невероятной скоростью. Никакие стены, оружие или расстояние его не останавливают. Убивает жертву и не оставляет следов.</p>
+        <span class="danger-level critical">⚠ Уровень угрозы: Критический</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=500&h=500&fit=crop&q=80" alt="Тёмная дверь, атмосфера SCP" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Старик (SCP-106)</h2>
+        <p>Существо в состоянии крайнего разложения, внешне напоминающее дряхлого старика. Способен проходить сквозь твёрдые материалы, оставляя за собой едкую слизь, разъедающую всё на своём пути.</p>
+        <p>Жертв не убивает сразу — парализует, повреждая органы и сухожилия, а затем утаскивает в «карманное измерение» — место, из которого ещё никто не возвращался. Охотится по желанию, а не по необходимости.</p>
+        <span class="danger-level critical">⚠ Уровень угрозы: Критический</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&h=500&fit=crop&q=80" alt="Туман, атмосфера" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Скульптура (SCP-173)</h2>
+        <p>Бетонная статуя с вкраплениями арматуры, покрытая краской. Не двигается, пока на неё смотрят. Но стоит моргнуть или отвести взгляд — Скульптура мгновенно перемещается и ломает шею.</p>
+        <p>В её камере всегда должно находиться минимум два человека, которые предупреждают друг друга о моргании. Если остаться с ней наедине хотя бы на секунду — смерть неизбежна.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗОНА -->
+  <div class="tab-content" id="zone" role="tabpanel">
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=500&h=500&fit=crop&q=80" alt="Тёмный подвал, атмосфера Зоны" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Кровосос</h2>
+        <p>Мутант Зоны отчуждения, обитающий в подземельях, болотах и заброшенных заводах. Внешне напоминает голого жилистого старика с непомерно широкими кистями и щупальцами вокруг рта-присоски.</p>
+        <p>Способен становиться невидимым. Атакует из засады, парализует жертву щупальцами и высасывает все жидкости из тела, оставляя высохшую мумию. Предпочитает темноту и высокую влажность. В свете фонаря видны его красные глаза.</p>
+        <span class="danger-level critical">⚠ Уровень угрозы: Критический</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=500&h=500&fit=crop&q=80" alt="Мрачный лес, атмосфера" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Псевдогигант</h2>
+        <p>Огромный мутант Зоны, чьё тело покрыто толстой шкурой, не пробиваемой обычным оружием. Передвигается на четырёх конечностях, но способен вставать на задние. Сокрушает всё на своём пути.</p>
+        <p>Считается одним из самых сильных существ Зоны. Встреча с ним в открытом поле практически гарантирует смерть. Единственный шанс — укрытие и тяжёлое вооружение.</p>
+        <span class="danger-level critical">⚠ Уровень угрозы: Критический</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=500&h=500&fit=crop&q=80" alt="Тёмное окно, атмосфера" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Контролёр</h2>
+        <p>Мутант Зоны, обладающий способностью к телепатии. Внушает сталкерам видения и заставляет их идти прямо в ловушку. Внешне напоминает высокую сутулую фигуру с длинными руками.</p>
+        <p>Считается, что Контролёр не убивает физически — он ломает разум, превращая жертву в «зомби», которое затем бродит по Зоне, пока не погибнет от других мутантов или аномалий.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- КРИПТИДЫ -->
+  <div class="tab-content" id="cryptid" role="tabpanel">
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=500&h=500&fit=crop&q=80" alt="Тёмная вода, атмосфера" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Рейк (The Rake)</h2>
+        <p>Гуманоидное существо около двух метров ростом, передвигающееся на четырёх конечностях. Кожа бледно-серая, без волос. Лицо лишено носа, глаза крупнее человеческих и светятся в темноте.</p>
+        <p>Обычно просто наблюдает. Но если приблизиться или спровоцировать — челюсть открывается на петлях, обнажая сотни тупых, но острых зубов. Нападает на людей в постелях, в лесах, в пригородах. Считается, что образ Рейка связан с феноменом сонного паралича.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=500&h=500&fit=crop&q=80" alt="Тёмное лесное озеро" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Скинвокер</h2>
+        <p>В мифологии навахо — злой колдун, способный принимать облик животных: койота, волка, медведя. Но в облике человека выглядит как искажённое, покрытое шерстью существо с звериными глазами.</p>
+        <p>Способен читать мысли, контролировать жертву взглядом и имитировать голоса знакомых людей, чтобы выманить из дома. Не может войти в жилище без приглашения. Оставляет запах гнили. Считается одной из самых опасных сущностей в фольклоре коренных американцев.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=500&h=500&fit=crop&q=80" alt="Пустая ночная дорога" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Вендиго</h2>
+        <p>Существо из легенд североамериканских индейцев. Огромное, худое, с оленьим черепом вместо лица и бледной кожей. Символизирует голод и холодную зиму. Его крик напоминает завывание ветра и вызывает панику.</p>
+        <p>Считается, что человек, отведавший человеческой плоти, постепенно превращается в Вендиго. Встреча с ним в лесу почти всегда заканчивается смертью — от когтей или от холода, который он приносит с собой.</p>
+        <span class="danger-level critical">⚠ Уровень угрозы: Критический</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЛЕГЕНДЫ -->
+  <div class="tab-content" id="legend" role="tabpanel">
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?w=500&h=500&fit=crop&q=80" alt="Тёмный силуэт в тумане" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Слендермен</h2>
+        <p>Высокая, неестественно худая фигура в чёрном костюме. Лицо абсолютно гладкое, без черт. Появление сопровождается статическим шумом, головной болью и ощущением постоянного наблюдения.</p>
+        <p>Не разговаривает. Не оставляет следов. Преследует жертву днями, неделями, годами. Считается, что он забирает людей в лес и никто их больше не видит. На фотографиях всегда остаётся лишь размытое пятно.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=500&h=500&fit=crop&q=80" alt="Тёмная комната, атмосфера" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Тень за Спиной</h2>
+        <p>Сущность, которую можно заметить только периферийным зрением. Она всегда стоит чуть позади и чуть сбоку. Стоит повернуть голову — исчезает. Но с каждым разом оказывается ближе.</p>
+        <p>Говорят, что когда она подойдёт вплотную и вы почувствуете холодное дыхание на шее — пути назад уже не будет. Никто не знает, что происходит после этого, потому что рассказать уже некому.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=500&h=500&fit=crop&q=80" alt="Туман над водой" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Глубинная Русалка</h2>
+        <p>Не романтическое создание из сказок. Бледная кожа, чёрные глаза, острые зубы. Передвигается на длинных конечностях с перепонками, способна выходить на берег на короткое время.</p>
+        <p>Её песня слышна только тем, кто у воды в одиночестве. Она затягивает под воду и не отпускает. Тела не находят никогда. В отличие от классических легенд, у неё нет хвоста — и это делает её только страшнее.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ГОРОДСКИЕ -->
+  <div class="tab-content" id="urban" role="tabpanel">
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=500&h=500&fit=crop&q=80" alt="Тёмный заброшенный коридор" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Обитатель Заброшки</h2>
+        <p>Существо, которое встречают в заброшенных зданиях, больницах и школах. Внешне напоминает высокого, сгорбленного человека с неестественно длинными пальцами и бледной кожей. Прячется в тёмных углах и вентиляционных шахтах.</p>
+        <p>Издаёт звуки, похожие на детский плач или скрип половиц, чтобы привлечь внимание. Если вы услышали плач в заброшке — не идите на звук. Оно ждёт именно этого.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=500&h=500&fit=crop&q=80" alt="Мрачный лес с тропой" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Лесной Смотритель</h2>
+        <p>Существо, обитающее в глухих лесах рядом с заброшенными деревнями. Никогда не показывается целиком — только светящиеся зелёные глаза между деревьями и высокий силуэт, мелькающий за стволами.</p>
+        <p>Заманивает путников в чащу, имитируя голоса знакомых людей. Те, кто пошёл на голос, больше не возвращались. Считается, что он охраняет границу между лесом и миром людей и не терпит нарушителей.</p>
+        <span class="danger-level high">⚠ Уровень угрозы: Высокий</span>
+      </div>
+    </div>
+
+    <div class="entity-card">
+      <div class="entity-image">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=500&h=500&fit=crop&q=80" alt="Тёмный подвал старого дома" loading="lazy" width="500" height="500">
+      </div>
+      <div class="entity-info">
+        <h2>Подвальный Житель</h2>
+        <p>Сущность, обитающая в подвалах старых домов и промзон. Передвигается на четвереньках, покрыта грязной серой кожей, глаза отсутствуют — вместо них гладкая кожа. Ориентируется по звуку и запаху.</p>
+        <p>Никогда не выходит на свет. Если вы спускаетесь в подвал и чувствуете резкий запах сырости и гнили — оно уже рядом. Единственный шанс спастись — не шуметь и медленно подниматься обратно.</p>
+        <span class="danger-level critical">⚠ Уровень угрозы: Критический</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © ПАРАНОРМАЛИЯ — Все истории вымышлены.<br>
+  <span>Не читайте в одиночестве после полуночи.</span>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  var tabButtons = document.querySelectorAll('.tab-btn');
+  var tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(function(button) {
+    button.addEventListener('click', function() {
+      var targetTab = this.dataset.tab;
+
+      tabButtons.forEach(function(btn) {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      tabContents.forEach(function(content) {
+        content.classList.remove('active');
+      });
+
+      this.classList.add('active');
+      this.setAttribute('aria-selected', 'true');
+      var target = document.getElementById(targetTab);
+      if (target) target.classList.add('active');
+    });
+  });
+
+  var tabsContainer = document.querySelector('.tabs');
+  if (tabsContainer) {
+    tabsContainer.addEventListener('keydown', function(e) {
+      var current = document.activeElement;
+      if (!current.classList.contains('tab-btn')) return;
+      var btns = Array.from(tabButtons);
+      var idx = btns.indexOf(current);
+      var next = null;
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault(); next = btns[(idx + 1) % btns.length];
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault(); next = btns[(idx - 1 + btns.length) % btns.length];
+      } else if (e.key === 'Home') {
+        e.preventDefault(); next = btns[0];
+      } else if (e.key === 'End') {
+        e.preventDefault(); next = btns[btns.length - 1];
+      }
+      if (next) { next.focus(); next.click(); }
+    });
+  }
+
+  document.querySelectorAll('.entity-image img').forEach(function(img) {
+    if (img.complete) {
+      img.style.animation = 'none'; img.style.background = 'none';
+    } else {
+      img.addEventListener('load', function() {
+        this.style.animation = 'none'; this.style.background = 'none';
+      });
+      img.addEventListener('error', function() {
+        this.style.animation = 'none';
+        this.style.background = 'linear-gradient(135deg, var(--dark-green), var(--black))';
+        this.alt = 'Изображение недоступно';
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
